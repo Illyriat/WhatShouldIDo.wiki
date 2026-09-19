@@ -20,9 +20,9 @@ Windows/OneDrive sometimes redirects `Documents` to a synced location the app do
 
 **[Skill Lines](https://www.esoui.com/downloads/info4041-SkillLines.html)** wasn't active when you last logged into that character - it's the addon that tags which megaserver a character lives on. Log into that character once with Skill Lines enabled, then log out.
 
-## Alliance Rank / Champion Points say "No data yet"
+## Alliance Rank / Champion Points / Wealth Tracker say "No data yet"
 
-Those come from **[What Should I Do - Data Collector](https://github.com/Illyriat/WhatShouldIDoDataCollector)**, a purpose-built companion addon - it's optional, so the rest of the app works fine without it. Install it, log into each character once with it active, then log out. Champion Points specifically are account+realm-wide (not per-character), so any one character logging in on that realm is enough to populate it for the whole account.
+Those come from **[What Should I Do - Data Collector](https://github.com/Illyriat/WhatShouldIDoDataCollector)**, a purpose-built companion addon - it's optional, so the rest of the app works fine without it. Install it, log into each character once with it active, then log out. Champion Points and the Wealth Tracker's bank total are both account+realm-wide (not per-character), so any one character logging in on that realm is enough to populate them for the whole account - but the Wealth Tracker's per-character breakdown still needs each character logged in individually, the same as Alliance Rank.
 
 ## Riding Training always says "No characters ready to train right now"
 
