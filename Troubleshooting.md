@@ -7,7 +7,7 @@ Problems with what the app shows once it's running - usually addon setup or data
 ### "No characters found"
 
 You'll see this on Home, Dungeon Check List, or Alliance Rank if the app can't find any data at all. Fix:
-1. Install and enable **[What Should I Do - Data Collector](https://github.com/Illyriat/WhatShouldIDoDataCollector)** - it's the only addon this app needs.
+1. Install and enable **[What Should I Do - Data Collector](https://github.com/Illyriat/WhatShouldIDoDataCollector)** and **[LibUndauntedPledges](https://www.esoui.com/downloads/info3946-LibUndauntedPledges.html)** - the Data Collector addon is the only one this app reads data from, but as of v1.5.0 it won't load at all without LibUndauntedPledges installed alongside it, so you need both.
 2. Log into at least one character with it active.
 3. Log out (or `/reloadui`) - **ESO only writes SavedVariables to disk on logout or `/reloadui`**, never while you're still playing. This is the single most common cause of "nothing showing up" - if you just installed an addon or finished a dungeon, you have to log out before the app can see it.
 4. The app watches for that file to change and refreshes itself automatically within a couple of seconds - you shouldn't need to do anything else. If it still hasn't picked it up, click **⟳ Refresh** in **Settings** (above the ESO Data Folder section) to force it.
@@ -31,8 +31,9 @@ All of these come from **[What Should I Do - Data Collector](https://github.com/
 | Wealth (Gold/AP/Tel Var/Writ Vouchers) | v1.2.0 |
 | Character name, dungeon quest completion | v1.3.0 |
 | Riding Training | v1.4.0 |
+| Today's + upcoming Pledge rotation | v1.5.0 |
 
-If a character is missing just *some* of these, it most likely logged out with an addon version older than the one that added that field. Update the addon and log into that character again - each field only fills in once you've logged in with the version that records it. Champion Points and the Wealth Tracker's bank total are account+realm-wide (not per-character), so any one character logging in on that realm is enough to populate them for the whole account - but the Wealth Tracker's per-character breakdown, Alliance Rank, and Riding Training still need each character logged in individually.
+If a character is missing just *some* of these, it most likely logged out with an addon version older than the one that added that field. Update the addon and log into that character again - each field only fills in once you've logged in with the version that records it. Champion Points, the Wealth Tracker's bank total, and the Pledge rotation are account+realm-wide (not per-character), so any one character logging in on that realm is enough to populate them for the whole account - but the Wealth Tracker's per-character breakdown, Alliance Rank, and Riding Training still need each character logged in individually.
 
 ### Gold/currency (or other stats) still look out of date right after a normal logout
 
@@ -40,11 +41,11 @@ Versions of the Data Collector addon before **v1.4.1** only refreshed their save
 
 ### Today's Pledges shows "no data" next to a dungeon name
 
-The app scrapes eso-hub for the day's three pledge dungeons and matches each name against its own internal dungeon list (`src/shared/pledgeDungeons.ts`). "no data" means eso-hub returned a name the app doesn't recognize yet - usually a brand-new dungeon after a game update. [Open an issue](https://github.com/Illyriat/WhatShouldIDo/issues) with the dungeon name and it'll get added.
+Today's Pledges are computed by the Data Collector addon itself (via the LibUndauntedPledges library) and matched against the app's own internal dungeon list (`src/shared/pledgeDungeons.ts`) by ESO zone id. "no data" means the addon reported a zone id the app doesn't recognize yet - usually a brand-new dungeon after a game update, added to the pledge rotation before this app's dungeon list has been updated to match. [Open an issue](https://github.com/Illyriat/WhatShouldIDo/issues) with the dungeon name and it'll get added.
 
-### Today's Pledges shows a "showing cached data" badge
+### Today's Pledges section is missing entirely, or shows the wrong realm's dungeons
 
-The live fetch from eso-hub failed (network issue, site down, etc.), so the app fell back to the last successful fetch for that ESO day instead of showing nothing. Hover the badge to see when it was actually fetched. It'll self-correct next time the app can reach eso-hub.
+Pledges are resolved per realm (NA and EU can differ on the same calendar day), scoped to whichever server is currently selected in the Server switcher - switch servers if you're expecting a different realm's rotation. If it's missing for every realm, check that both required addons are installed and up to date (see "No characters found" above) and that you've logged out / `/reloadui`'d since installing LibUndauntedPledges.
 
 ### A page or sidebar item just isn't there anymore
 
