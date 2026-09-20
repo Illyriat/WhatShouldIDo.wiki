@@ -6,27 +6,37 @@ Problems with what the app shows once it's running - usually addon setup or data
 
 ### "No characters found"
 
-You'll see this on Home, Dungeon Check List, or Alliance Rank if the app can't find any USPF data. Fix:
-1. Install and enable **[Urich's Skill Point Finder (USPF)](https://www.esoui.com/downloads/info1863-UrichsSkillPointFinder.html)** - it's required, everything else is optional.
+You'll see this on Home, Dungeon Check List, or Alliance Rank if the app can't find any data at all. Fix:
+1. Install and enable **[What Should I Do - Data Collector](https://github.com/Illyriat/WhatShouldIDoDataCollector)** - it's the only addon this app needs.
 2. Log into at least one character with it active.
 3. Log out (or `/reloadui`) - **ESO only writes SavedVariables to disk on logout or `/reloadui`**, never while you're still playing. This is the single most common cause of "nothing showing up" - if you just installed an addon or finished a dungeon, you have to log out before the app can see it.
-4. Click **⟳ Refresh** in the app (top right of most pages), or restart it.
+4. The app watches for that file to change and refreshes itself automatically within a couple of seconds - you shouldn't need to do anything else. If it still hasn't picked it up, click **⟳ Refresh** in **Settings** (above the ESO Data Folder section) to force it.
 
 ### "Couldn't load pledge data" / "Couldn't load character data" / "Couldn't load dungeon data"
 
 The app found your `Documents\Elder Scrolls Online` folder but couldn't parse a SavedVariables file. Usually means a file got corrupted or truncated mid-write (e.g. ESO crashed during logout). Try logging in and back out again to force a clean rewrite. If it keeps happening, please [open an issue](https://github.com/Illyriat/WhatShouldIDo/issues) with the exact error text.
 
-### A character shows "Unknown Server" instead of NA/EU Megaserver
+### One specific character doesn't show up at all, even though you've played it recently
 
-**[Skill Lines](https://www.esoui.com/downloads/info4041-SkillLines.html)** wasn't active when you last logged into that character - it's the addon that tags which megaserver a character lives on. Log into that character once with Skill Lines enabled, then log out.
+The app needs a character's *name* before it'll list it at all, not just its stats - if that character last logged out with an older version of the Data Collector addon (before it started recording names), it won't appear yet even though its other data might already be on disk. Fix: update the addon, log into that specific character once with the current version active, then log out. This is a per-character thing - updating the addon doesn't retroactively backfill characters that haven't logged in since.
 
-### Alliance Rank / Champion Points / Wealth Tracker say "No data yet"
+### Alliance Rank / Champion Points / Wealth Tracker / Riding Training say "No data yet" for a character that does show up
 
-Those come from **[What Should I Do - Data Collector](https://github.com/Illyriat/WhatShouldIDoDataCollector)**, a purpose-built companion addon - it's optional, so the rest of the app works fine without it. Install it, log into each character once with it active, then log out. Champion Points and the Wealth Tracker's bank total are both account+realm-wide (not per-character), so any one character logging in on that realm is enough to populate them for the whole account - but the Wealth Tracker's per-character breakdown still needs each character logged in individually, the same as Alliance Rank.
+All of these come from **[What Should I Do - Data Collector](https://github.com/Illyriat/WhatShouldIDoDataCollector)**, the same required addon, but each field was added in a different version:
 
-### Riding Training always says "No characters ready to train right now"
+| Feature | Added in |
+|---|---|
+| Alliance Rank | v1.0.0 |
+| Champion Points | v1.1.0 |
+| Wealth (Gold/AP/Tel Var/Writ Vouchers) | v1.2.0 |
+| Character name, dungeon quest completion | v1.3.0 |
+| Riding Training | v1.4.0 |
 
-That board needs **[Daily Craft Status](https://esoui.com/downloads/info2510-DailyCraftStatus.html)**. It's also possible every character genuinely has maxed Capacity/Stamina/Speed, or is still on cooldown - the daily reset is server-side, not something the app controls.
+If a character is missing just *some* of these, it most likely logged out with an addon version older than the one that added that field. Update the addon and log into that character again - each field only fills in once you've logged in with the version that records it. Champion Points and the Wealth Tracker's bank total are account+realm-wide (not per-character), so any one character logging in on that realm is enough to populate them for the whole account - but the Wealth Tracker's per-character breakdown, Alliance Rank, and Riding Training still need each character logged in individually.
+
+### Gold/currency (or other stats) still look out of date right after a normal logout
+
+Versions of the Data Collector addon before **v1.4.1** only refreshed their saved snapshot when you *entered* a zone (login, loading screens, `/reloadui`), not when you left one - so a normal logout after playing a while without changing zones could save stale data even though ESO wrote the file. Update to v1.4.1 or later, which also records right before you leave a zone (logout, camping, zoning), closing that gap.
 
 ### Today's Pledges shows "no data" next to a dungeon name
 
@@ -52,7 +62,7 @@ Problems with installing, launching, or updating the app itself - not tied to an
 
 ### The app can't find my ESO folder / OneDrive moved my Documents
 
-Windows/OneDrive sometimes redirects `Documents` to a synced location the app doesn't check by default. Go to **Settings** and use the folder picker to point it at wherever `Elder Scrolls Online` actually lives - it shows live feedback on how many accounts/characters it finds in whatever folder you pick, so you'll know immediately if you got the right one.
+Windows/OneDrive sometimes redirects `Documents` to a synced location the app doesn't check by default. Go to **Settings** and use the folder picker to point it at wherever `Elder Scrolls Online` actually lives - it shows live feedback on how many accounts/characters it finds in whatever folder you pick, so you'll know immediately if you got the right one. The app also re-watches the new folder automatically, so you don't need to restart it afterwards.
 
 ### Windows says "Windows protected your PC" / macOS won't open the app
 
@@ -64,4 +74,4 @@ It only checks for updates once, at startup - there's no background polling. Use
 
 ## None of this fixed it
 
-Open an issue on the [issue tracker](https://github.com/Illyriat/WhatShouldIDo/issues) with: what you expected vs. what happened, which addons you have installed and enabled, and whether you logged out / `/reloadui`'d after the addons collected the data you're expecting to see.
+Open an issue on the [issue tracker](https://github.com/Illyriat/WhatShouldIDo/issues) with: what you expected vs. what happened, which version of the What Should I Do - Data Collector addon you have installed, and whether you logged out / `/reloadui`'d after it collected the data you're expecting to see.
