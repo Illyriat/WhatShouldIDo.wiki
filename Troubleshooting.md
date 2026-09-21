@@ -7,10 +7,27 @@ Problems with what the app shows once it's running - usually addon setup or data
 ### "No characters found"
 
 You'll see this on Home, Dungeon Check List, or Alliance Rank if the app can't find any data at all. Fix:
-1. Install and enable **[What Should I Do - Data Collector](https://github.com/Illyriat/WhatShouldIDoDataCollector)** and **[LibUndauntedPledges](https://www.esoui.com/downloads/info3946-LibUndauntedPledges.html)** - the Data Collector addon is the only one this app reads data from, but as of v1.5.0 it won't load at all without LibUndauntedPledges installed alongside it, so you need both.
-2. Log into at least one character with it active.
+1. Install and enable **What Should I Do - Data Collector** and **[LibUndauntedPledges](https://www.esoui.com/downloads/info3946-LibUndauntedPledges.html)** - the Data Collector addon is the only one this app reads data from, but as of v1.5.0 it won't load at all without LibUndauntedPledges installed alongside it, so you need both. The Data Collector ships inside the app: open **Settings -> Addons** and click **Install** (see [Getting Started](Getting-Started)). LibUndauntedPledges is a separate download from ESOUI. Also make sure both are switched on in ESO's Add-Ons menu.
+2. Restart ESO (or `/reloadui`) so it loads them, then log into at least one character with them active.
 3. Log out (or `/reloadui`) - **ESO only writes SavedVariables to disk on logout or `/reloadui`**, never while you're still playing. This is the single most common cause of "nothing showing up" - if you just installed an addon or finished a dungeon, you have to log out before the app can see it.
 4. The app watches for that file to change and refreshes itself automatically within a couple of seconds - you shouldn't need to do anything else. If it still hasn't picked it up, click **⟳ Refresh** in **Settings** (above the ESO Data Folder section) to force it.
+
+### Settings -> Addons says something is missing, too old, or has an update
+
+Settings -> Addons shows a status for each addon. What the messages mean:
+
+| Message | What to do |
+|---|---|
+| Data Collector: **not installed** | Click **Install**. It's copied into every ESO profile the app finds (live, EU, PTS). Then restart ESO (or `/reloadui`) and log into each character once. |
+| Data Collector: **vX installed · vY available** | Click **Update**. This also happens automatically on app launch for a profile that already has the addon - but it's never applied to a profile you didn't install to, and it never downgrades a newer install. |
+| "No ESO folder was found yet" | The app can't see your ESO folder. Check the ESO Data Folder picker in Settings, or launch the game once so it creates its folders. See also the OneDrive entry below. |
+| "This build of the app doesn't include the addon" | You're running a build (usually a self-built dev copy) that was made without the addon. The official installers always include it - reinstall from the [Releases page](https://github.com/Illyriat/WhatShouldIDo/releases/latest). |
+| "Installed, but it hasn't recorded anything yet" | The addon is in place but hasn't written any data. Enable it in ESO's Add-Ons menu, log into each character once, then log out or `/reloadui`. |
+| LibUndauntedPledges: **not installed** | The Data Collector won't load without it. Download it from [ESOUI](https://www.esoui.com/downloads/info3946-LibUndauntedPledges.html) - it's a third-party library and is never bundled or installed by this app. |
+| LibUndauntedPledges: **vX · too old** | Update it from ESOUI. The Data Collector needs `AddOnVersion` 102020 or newer. |
+| "Couldn't install the addon: ..." | Usually a file-system problem writing to the ESO `AddOns` folder (for example a read-only or locked folder). Close ESO, check the folder's permissions, and try again. If it persists, [open an issue](https://github.com/Illyriat/WhatShouldIDo/issues) with the full message. |
+
+After any install or update, ESO only loads addons at startup - restart the game or type `/reloadui`.
 
 ### "Couldn't load pledge data" / "Couldn't load character data" / "Couldn't load dungeon data"
 
@@ -22,7 +39,7 @@ The app needs a character's *name* before it'll list it at all, not just its sta
 
 ### Alliance Rank / Champion Points / Wealth Tracker / Riding Training say "No data yet" for a character that does show up
 
-All of these come from **[What Should I Do - Data Collector](https://github.com/Illyriat/WhatShouldIDoDataCollector)**, the same required addon, but each field was added in a different version:
+All of these come from **What Should I Do - Data Collector**, the same required addon (the app bundles the newest version and updates an installed copy on launch - check Settings -> Addons), but each field was added in a different version:
 
 | Feature | Added in |
 |---|---|
@@ -53,6 +70,10 @@ Two different things can hide a page, and they behave differently:
 - **Settings → Features**: a per-user "declutter" checklist - anyone can hide pages they don't personally use. Turn it back on there anytime; nothing is lost.
 - **Developer build flags**: some features ship turned off entirely for a given release (see `CHANGELOG.md`/release notes). If it's not in your Settings → Features list at all, it's this - it'll show up again in a future release, not something you can toggle yourself.
 
+### The app's text is in the wrong language, or some names are still in English
+
+Settings -> Language switches the app's own text between English, French, German, Spanish, Polish and Russian. ESO's own game data - dungeon names, alchemy reagents and effects, enchanting runes, music box names and descriptions - always stays in English by design, whichever language you pick. A language can also be pulled from a specific release while it's being finished, in which case it won't be in the picker.
+
 ### The Music Boxes checklist reset / looks different on another PC
 
 Your collected list is saved with `localStorage`, per device, scoped per account **and** server - it never syncs anywhere. If you use the app on more than one PC, or reset browser/app storage, you'll need to re-tick things there. This is a known limitation, not a bug.
@@ -75,4 +96,4 @@ It only checks for updates once, at startup - there's no background polling. Use
 
 ## None of this fixed it
 
-Open an issue on the [issue tracker](https://github.com/Illyriat/WhatShouldIDo/issues) with: what you expected vs. what happened, which version of the What Should I Do - Data Collector addon you have installed, and whether you logged out / `/reloadui`'d after it collected the data you're expecting to see.
+Open an issue on the [issue tracker](https://github.com/Illyriat/WhatShouldIDo/issues) with: what you expected vs. what happened, which version of the app you're running, which version of the What Should I Do - Data Collector addon you have installed (shown in Settings -> Addons), and whether you logged out / `/reloadui`'d after it collected the data you're expecting to see.
