@@ -12,7 +12,7 @@ Grab the newest build from the [latest release](https://github.com/Illyriat/What
 
 None of these builds are code-signed yet, so the first launch shows a warning. That's expected, not a sign anything's wrong:
 - **Windows** - "Windows protected your PC": click **More info -> Run anyway**.
-- **macOS** - Gatekeeper: right-click the app -> **Open**.
+- **macOS** - Gatekeeper says the app can't be opened or can't be checked for malware. Try to open it once and dismiss the warning, then go to **System Settings -> Privacy & Security**, scroll down and click **Open Anyway** next to What Should I Do. You only need to do this once. (The old right-click -> **Open** trick no longer works on macOS 15 Sequoia and later.)
 
 ## 2. Install the addons
 
@@ -56,6 +56,7 @@ The app watches for the file to change and refreshes itself within a couple of s
 ## Keeping things up to date
 
 - **The app** checks for updates once at startup (there's no background polling) and downloads them in the background, then prompts you to restart. **Check for Updates** in Settings forces a check.
+  - **On macOS, automatic updates may not work.** The Mac build isn't code-signed, and macOS's updater can refuse to install an unsigned update. If the app doesn't update itself, download the newest `.dmg` from the [latest release](https://github.com/Illyriat/WhatShouldIDo/releases/latest) and install it over the old copy - your settings are kept.
 - **The Data Collector** travels inside the app installer. On each launch the app updates an already-installed Data Collector to the bundled version. It never downgrades a newer install, and never installs into a profile you didn't install to. Restart ESO (or `/reloadui`) after an update so the game loads it.
 - **LibUndauntedPledges** is never touched by the app - update it from ESOUI yourself.
 

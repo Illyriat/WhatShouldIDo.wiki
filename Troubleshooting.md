@@ -102,11 +102,13 @@ Windows/OneDrive sometimes redirects `Documents` to a synced location the app do
 
 ### Windows says "Windows protected your PC" / macOS won't open the app
 
-Expected, not a sign anything's broken - these builds aren't code-signed yet. On Windows, click **More info → Run anyway**. On macOS, right-click the app → **Open** to bypass Gatekeeper once.
+Expected, not a sign anything's broken - these builds aren't code-signed yet. On Windows, click **More info → Run anyway**. On macOS, try to open the app once, then go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway** next to What Should I Do - you only need to do this once. (Right-click → **Open** no longer gets past Gatekeeper on macOS 15 Sequoia and later.)
 
 ### The app isn't offering an update
 
 It only checks for updates once, at startup - there's no background polling. Use **Check for Updates** in Settings to force a check without restarting, or just relaunch the app.
+
+**On macOS**, automatic updates may not work at all: the Mac build isn't code-signed, and macOS's updater can refuse to install an unsigned update. If you're stuck on an old version, download the newest `.dmg` from the [latest release](https://github.com/Illyriat/WhatShouldIDo/releases/latest) and install it over the old copy - your settings are kept.
 
 ## None of this fixed it
 
