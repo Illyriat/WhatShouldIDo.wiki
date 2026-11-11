@@ -1,6 +1,6 @@
 # Features
 
-Every page has an Account and Server switcher. Screenshots of each page are in the [README](https://github.com/Illyriat/WhatShouldIDo#features).
+Every page has an Account and Server switcher. Related pages are grouped into sidebar dropdowns (Dungeon Check List, PvP, Crafting, Collections) that open when you're on one of their pages. Screenshots of each page are in the [README](https://github.com/Illyriat/WhatShouldIDo#features).
 
 ## Home
 
@@ -12,15 +12,29 @@ Every page has an Account and Server switcher. Screenshots of each page are in t
 
 ## Dungeon Check List
 
-Every base-game and DLC dungeon quest, per character, split into two tables so the long DLC list stays readable.
+A per-character checklist of every one-time quest that grants a skill point. It's a sidebar dropdown with four sub-pages, so no single page turns into an endless scroll:
 
-## Alliance Rank
+- **Base Game** and **DLC** - every Undaunted Pledge dungeon's quest.
+- **Solo Dungeons** - the Update 51 solo versions of Moon Hunter Keep and March of Sacrifices. Their quests are separate from the group versions', so each character can earn both skill points.
+- **Arenas** - Maelstrom Arena (normal or veteran) and the Infinite Archive. The other arenas don't grant a skill point, so they aren't listed.
+
+Everything is tracked per character from quest completion, not achievements, so it stays accurate even where ESO's achievement is account-wide (as Maelstrom Arena's is). Solo Dungeons and Arenas need Data Collector v1.6.0 or newer.
+
+## PvP
+
+A sidebar dropdown with two pages.
+
+### Alliance Rank
 
 Each character's Alliance War rank as a circular progress ring toward Rank 50, plus the exact Alliance Points remaining.
 
+### Campaign Tiers
+
+A table of each character's home Alliance War campaign, reward tier and progress toward the next tier, straight from the game. Once a campaign's end time passes, that character's row shows **Campaign ended - log in to update** until they log in again and pick up the new campaign. Needs Data Collector v1.7.0 or newer.
+
 ## Crafting
 
-- **Alchemy** - pick a solvent and 2-3 reagents to see which effects the mix produces (and which land on the wrong side), or pick the effects you want and get the reagent combinations that make them, cleanest first.
+- **Alchemy** - pick a solvent and 2-3 reagents to see which effects the mix produces (and which land on the wrong side), or pick the effects you want and get the reagent combinations that make them, cleanest first. Up to date with Update 51's alchemy rework (38 reagents, 34 effects).
 - **Enchanting** - pick Potency + Essence + Aspect runes to see the exact glyph (item type, effect, level, quality), or pick the glyph you want and the runes you need light up. Includes a full essence-rune reference table.
 
 Both work fully offline with bundled official icons.

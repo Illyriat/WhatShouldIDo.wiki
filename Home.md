@@ -2,7 +2,7 @@
 
 A desktop companion for The Elder Scrolls Online that tells you what to do today across every character on every account, for every server. It reads your local ESO SavedVariables files - no manual entry, no account linking.
 
-Current release: **v0.3.1** - see the [Releases page](https://github.com/Illyriat/WhatShouldIDo/releases) to download, and the [CHANGELOG](https://github.com/Illyriat/WhatShouldIDo/blob/main/CHANGELOG.md) for what changed.
+Current release: **v0.4.0** - see the [Releases page](https://github.com/Illyriat/WhatShouldIDo/releases) to download, and the [CHANGELOG](https://github.com/Illyriat/WhatShouldIDo/blob/main/CHANGELOG.md) for what changed.
 
 ## Pages
 

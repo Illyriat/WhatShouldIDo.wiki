@@ -6,7 +6,7 @@ Problems with what the app shows once it's running - usually addon setup or data
 
 ### "No characters found"
 
-You'll see this on Home, Dungeon Check List, or Alliance Rank if the app can't find any data at all. Fix:
+You'll see this on Home, the Dungeon Check List pages, Alliance Rank or Campaign Tiers if the app can't find any data at all. Fix:
 1. Install and enable **What Should I Do - Data Collector** and **[LibUndauntedPledges](https://www.esoui.com/downloads/info3946-LibUndauntedPledges.html)** - the Data Collector addon is the only one this app reads data from, but as of v1.5.0 it won't load at all without LibUndauntedPledges installed alongside it, so you need both. The Data Collector ships inside the app: open **Settings -> Addons** and click **Install** (see [Getting Started](Getting-Started)). LibUndauntedPledges is a separate download from ESOUI. Also make sure both are switched on in ESO's Add-Ons menu.
 2. Restart ESO (or `/reloadui`) so it loads them, then log into at least one character with them active.
 3. Log out (or `/reloadui`) - **ESO only writes SavedVariables to disk on logout or `/reloadui`**, never while you're still playing. This is the single most common cause of "nothing showing up" - if you just installed an addon or finished a dungeon, you have to log out before the app can see it.
@@ -37,7 +37,7 @@ The app found your `Documents\Elder Scrolls Online` folder but couldn't parse a 
 
 The app needs a character's *name* before it'll list it at all, not just its stats - if that character last logged out with an older version of the Data Collector addon (before it started recording names), it won't appear yet even though its other data might already be on disk. Fix: update the addon, log into that specific character once with the current version active, then log out. This is a per-character thing - updating the addon doesn't retroactively backfill characters that haven't logged in since.
 
-### Alliance Rank / Champion Points / Wealth Tracker / Riding Training say "No data yet" for a character that does show up
+### Alliance Rank / Campaign Tiers / Champion Points / Wealth Tracker / Riding Training say "No data yet" for a character that does show up
 
 All of these come from **What Should I Do - Data Collector**, the same required addon (the app bundles the newest version and updates an installed copy on launch - check Settings -> Addons), but each field was added in a different version:
 
@@ -49,8 +49,18 @@ All of these come from **What Should I Do - Data Collector**, the same required 
 | Character name, dungeon quest completion | v1.3.0 |
 | Riding Training | v1.4.0 |
 | Today's + upcoming Pledge rotation | v1.5.0 |
+| Solo Dungeons and Arenas quest completion | v1.6.0 |
+| Campaign Tiers | v1.7.0 |
 
-If a character is missing just *some* of these, it most likely logged out with an addon version older than the one that added that field. Update the addon and log into that character again - each field only fills in once you've logged in with the version that records it. Champion Points, the Wealth Tracker's bank total, and the Pledge rotation are account+realm-wide (not per-character), so any one character logging in on that realm is enough to populate them for the whole account - but the Wealth Tracker's per-character breakdown, Alliance Rank, and Riding Training still need each character logged in individually.
+If a character is missing just *some* of these, it most likely logged out with an addon version older than the one that added that field. Update the addon and log into that character again - each field only fills in once you've logged in with the version that records it. Champion Points, the Wealth Tracker's bank total, and the Pledge rotation are account+realm-wide (not per-character), so any one character logging in on that realm is enough to populate them for the whole account - but the Wealth Tracker's per-character breakdown, Alliance Rank, Campaign Tiers, Riding Training and the Solo Dungeons / Arenas ticks still need each character logged in individually.
+
+### Solo Dungeons or Arenas are unticked for a character that's already done them
+
+These two sub-pages need Data Collector **v1.6.0** or newer (the app bundles v1.7.0 and updates an installed copy on launch). Each character has to log in once with that version active, then log out or `/reloadui`, before their ticks show. Also note the Update 51 solo versions of Moon Hunter Keep and March of Sacrifices are separate quests from the group versions - finishing the group version doesn't tick the solo one, and vice versa.
+
+### Campaign Tiers says "Campaign ended - log in to update"
+
+Expected. Once a campaign's end time passes, the app knows the tier it has on disk is stale, so it flags the row instead of showing old progress. Log into that character, then log out or `/reloadui`, and the row picks up their new home campaign.
 
 ### Gold/currency (or other stats) still look out of date right after a normal logout
 
@@ -73,6 +83,10 @@ Two different things can hide a page, and they behave differently:
 ### The app's text is in the wrong language, or some names are still in English
 
 Settings -> Language switches the app's own text between English, French, German, Spanish, Polish and Russian. ESO's own game data - dungeon names, alchemy reagents and effects, enchanting runes, music box names and descriptions - always stays in English by design, whichever language you pick. A language can also be pulled from a specific release while it's being finished, in which case it won't be in the picker.
+
+### An alchemy recipe I've used before gives different effects now
+
+Update 51 reworked alchemy and v0.4.0 of the app follows it: many reagents changed traits, Weapon/Spell Power became **Increase Power**, Weapon/Spell Critical became **Critical**, Maim was removed, and Force, Mending, Vexation, Damage Shield and Heal Absorption were added. Old recipes can genuinely give different results in-game now - search by effect to find the current combination. If the calculator disagrees with what the game actually gives you, [open an issue](https://github.com/Illyriat/WhatShouldIDo/issues) with the reagents and what you got.
 
 ### The Music Boxes checklist reset / looks different on another PC
 

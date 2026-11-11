@@ -20,7 +20,7 @@ The app needs two ESO addons. Both must be installed and enabled in the game's A
 
 | Addon | Where it comes from | Used for |
 |---|---|---|
-| **What Should I Do - Data Collector** | Bundled with the app | Everything the app shows: characters and servers, dungeon quest completion, the Undaunted Pledge rotation, riding training, Alliance Rank, Champion Points and the Wealth Tracker |
+| **What Should I Do - Data Collector** | Bundled with the app | Everything the app shows: characters and servers, dungeon quest completion (including solo dungeons and arenas), the Undaunted Pledge rotation, riding training, Alliance Rank, Campaign Tiers, Champion Points and the Wealth Tracker |
 | **[LibUndauntedPledges](https://www.esoui.com/downloads/info3946-LibUndauntedPledges.html)** | ESOUI (separate download) | A small third-party library the Data Collector needs to work out the pledge rotation. It is not bundled |
 
 ### Installing the Data Collector
